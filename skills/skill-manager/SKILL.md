@@ -1,3 +1,9 @@
+---
+name: skill-manager
+description: Skill Manager
+allowed-tools: Bash(~/.claude/scripts/skill-inventory.sh *), Read, Write, Edit, Glob, Bash(chmod +x ~/.claude/scripts/*), Bash(rm -rf ~/.claude/skills/*), Bash(rm ~/.claude/commands/*), Bash(rm ~/.claude/scripts/*)
+---
+
 # Skill Manager
 
 Manage the inventory of account-level skills, commands, scripts, and permission rules installed under `~/.claude/`.
@@ -24,15 +30,14 @@ If no action is provided, default to `list`.
 
 Display all installed skills, commands, and scripts with descriptions and permission status.
 
-1. **Discover skills** — Glob `~/.claude/skills/*/SKILL.md`. For each, read the first 10 lines to extract `name` and `description` from the YAML frontmatter.
+1. **Discover all components** in a single call:
+   ```bash
+   ~/.claude/scripts/skill-inventory.sh list
+   ```
 
-2. **Discover commands** — Glob `~/.claude/commands/*.md`. For each, read the first 5 lines to extract the title (first `# ` heading).
+2. **Parse the output** — the script prints sections (`=== SKILLS ===`, `=== COMMANDS ===`, `=== SCRIPTS ===`, `=== SETTINGS ===`), each containing component headers (`--- <name> ---`) followed by the first lines of each file.
 
-3. **Discover scripts** — Glob `~/.claude/scripts/*.sh`. For each, read the first 5 lines to extract the comment description.
-
-4. **Read permission rules** — Read `~/.claude/settings.json` and extract `permissions.allow`.
-
-5. **Display** three tables:
+3. **Display** three tables:
 
    **Skills:** Name | Description | Path
    **Commands:** Name | Description | Path
@@ -44,18 +49,16 @@ Display all installed skills, commands, and scripts with descriptions and permis
 
 Show full details and dependency chain for a component.
 
-1. **Search** (in parallel):
-   - Glob `~/.claude/skills/<name>/SKILL.md`
-   - Glob `~/.claude/commands/<name>.md`
-   - Glob `~/.claude/scripts/<name>.sh`
+1. **Fetch component data** in a single call:
+   ```bash
+   ~/.claude/scripts/skill-inventory.sh check <name>
+   ```
 
-2. **Read full contents** of every match.
+2. **Parse the output** — the script prints matching sections (`=== SKILL: <name> ===`, `=== COMMAND: <name> ===`, `=== SCRIPT: <name> ===`) with full file contents, plus `=== SETTINGS ===` with permission rules.
 
-3. **Read `~/.claude/settings.json`** and check for matching permission rules.
+3. **Build dependency chain** — scan file contents for references to `~/.claude/scripts/*.sh` to find skill-to-script dependencies.
 
-4. **Build dependency chain** — scan file contents for references to `~/.claude/scripts/*.sh` to find skill-to-script dependencies.
-
-5. **Display**:
+4. **Display**:
    ```
    ## <name>
    Type: skill / command / script
@@ -65,7 +68,7 @@ Show full details and dependency chain for a component.
    Full contents: <file contents>
    ```
 
-   If nothing found, report: "No skill, command, or script found with name '<name>'."
+   If the output contains `NOT_FOUND`, report: "No skill, command, or script found with name '<name>'."
 
 ---
 
@@ -74,9 +77,9 @@ Show full details and dependency chain for a component.
 Create a new skill, command, or script.
 
 1. **Determine type** — If the user specified the type, use it. Otherwise help them decide:
-   - **Does it need to run tools without permission prompts?** (e.g., autonomous loops calling scripts) → **Skill** (uses `allowed-tools` to bypass prompts)
-   - **Is it an instructional workflow where normal permission checks are fine?** → **Command**
-   - **Is it a standalone executable?** → **Script**
+   - **Does it need to run tools without permission prompts?** (e.g., autonomous loops calling scripts) -> **Skill** (uses `allowed-tools` to bypass prompts)
+   - **Is it an instructional workflow where normal permission checks are fine?** -> **Command**
+   - **Is it a standalone executable?** -> **Script**
 
 2. **Get the name** if not provided. Validate: lowercase alphanumeric with hyphens only, no conflict with existing names.
 
@@ -132,11 +135,11 @@ Create a new skill, command, or script.
 
 Modify an existing component.
 
-1. **Find** the component (same search as `check`).
+1. **Find** the component using: `~/.claude/scripts/skill-inventory.sh check <name>`
 
-2. If not found, report error and stop.
+2. If the output contains `NOT_FOUND`, report error and stop.
 
-3. **Read and show** current file contents.
+3. **Show** current file contents from the script output.
 
 4. **Ask what changes are needed** if not already specified.
 
@@ -154,9 +157,9 @@ Modify an existing component.
 
 Remove a component and all related artifacts.
 
-1. **Find all related files** (same search as `check`).
+1. **Find all related files** using: `~/.claude/scripts/skill-inventory.sh check <name>`
 
-2. If not found, report error and stop.
+2. If the output contains `NOT_FOUND`, report error and stop.
 
 3. **Show what will be deleted** and ask for confirmation.
 
