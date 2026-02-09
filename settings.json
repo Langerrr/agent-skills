@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(~/.claude/scripts/safe-run.sh *)",
+      "Bash(~/.claude/scripts/safe-npm.sh *)",
+      "Bash(~/.claude/scripts/notify.sh *)"
+    ]
+  }
+}
