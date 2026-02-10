@@ -5,7 +5,7 @@ allowed-tools: Read, Edit, Glob, Grep
 model: haiku
 ---
 
-# /ztrack — Feature Progress Tracking
+# /track — Feature Progress Tracking
 
 Show detailed progress for a specific feature and optionally update it.
 
@@ -17,7 +17,7 @@ Show detailed progress for a specific feature and optionally update it.
 
 1. Convert feature name to snake_case.
 2. Look for `docs/{feature_name}/05_progress_overview.md`. If not found, check other common locations (`{feature_name}/05_progress_overview.md`).
-3. If not found, report: "No plan found for '{feature_name}'. Run `/zplan {name}` to create one."
+3. If not found, report: "No plan found for '{feature_name}'. Run `/plan {name}` to create one."
 
 4. Read and display:
 

@@ -9,7 +9,7 @@
 ## Agent Prompt
 
 ```
-{To be filled by planner or /zfeature-orchestrate before spawning agent}
+{To be filled by planner or /feature-orchestrate before spawning agent}
 ```
 
 ---

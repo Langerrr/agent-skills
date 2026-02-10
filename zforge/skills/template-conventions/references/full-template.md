@@ -31,7 +31,7 @@ docs/{feature_name}/
 
 ## File Creation Timeline
 
-### Created by `/zplan` (at planning time)
+### Created by `/plan` (at planning time)
 - `00_design_spec.md` — always
 - `01_context.md` — always
 - `02_plan.md` — always
@@ -53,7 +53,7 @@ docs/{feature_name}/
 
 | File | Read | Write | Rule |
 |------|------|-------|------|
-| `00_design_spec.md` | All | /zplan only | Agents do NOT modify unless explicitly told |
+| `00_design_spec.md` | All | /plan only | Agents do NOT modify unless explicitly told |
 | `01_context.md` | All | Planner | Updated when decisions change |
 | `02_plan.md` | All | Planner | Updated when scope changes |
 | `03_integration_summary.md` | All | Planner | Created before frontend phases |
@@ -72,7 +72,7 @@ docs/{feature_name}/
 Each `05_progress/05_XX_*.md` file contains:
 
 ### Agent Prompt
-Filled by planner or `/zfeature-orchestrate` before spawning. Contains:
+Filled by planner or `/feature-orchestrate` before spawning. Contains:
 - Context extracted from `01_context.md`
 - Specific scope for this phase
 - Files to read

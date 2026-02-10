@@ -6,24 +6,25 @@ Template-aware development workflow plugin for Claude Code.
 
 | Command | Description |
 |---------|-------------|
-| `/zplan <name> [--spec file]` | Interactive planning — discovery, codebase exploration, multi-option architecture, writes template files |
-| `/zplan-status` | Show feature status for all plans under the current workspace |
-| `/zreview [scope]` | Multi-reviewer code review with confidence scoring |
-| `/ztrack <name>` | Show/update progress for a feature |
-| `/zfeature-resume <name>` | Resume implementation on an existing feature |
-| `/zfeature-orchestrate <name>` | Autonomous multi-phase execution with signal monitoring |
+| `/plan <name> [--spec file]` | Interactive planning — discovery, codebase exploration, architecture design, writes template files |
+| `/compare <name>` | Parallel architecture comparison — spawns agents with different trade-off focuses |
+| `/plan-status` | Show feature status for all plans under the current workspace |
+| `/review [scope]` | Multi-reviewer code review with two-stage verification and confidence scoring |
+| `/track <name>` | Show/update progress for a feature |
+| `/feature-resume <name>` | Resume implementation on an existing feature |
+| `/feature-orchestrate <name>` | Autonomous multi-phase execution with signal monitoring |
 
 ## Agents
 
 | Agent | Used By | Purpose |
 |-------|---------|---------|
-| `code-architect` | `/zplan` | Parallel architecture proposals with different trade-offs |
-| `code-reviewer` | `/zreview`, `/zfeature-resume` | Confidence-scored code review (>=80 threshold) |
-| `phase-agent` | `/zfeature-orchestrate` | Isolated phase implementation agent |
+| `code-architect` | `/compare` | Parallel architecture proposals with different trade-offs |
+| `code-reviewer` | `/review`, `/feature-resume` | Confidence-scored code review (>=80 threshold) |
+| `phase-agent` | `/feature-orchestrate` | Isolated phase implementation agent |
 
 ## Template Structure
 
-`/zplan` writes persistent artifacts to `docs/{feature_name}/` in the project:
+`/plan` writes persistent artifacts to `docs/{feature_name}/` in the project:
 
 ```
 docs/{feature_name}/
@@ -43,10 +44,10 @@ docs/{feature_name}/
 
 | Task Size | Commands | Template Overhead |
 |-----------|----------|-------------------|
-| Bug fix | Planning mode + `/zreview` | Zero files |
-| Small feature | `/zplan` (light) + implement + `/zreview` | 3 files (00, 01, 02) |
-| Medium feature | `/zplan` + `/ztrack` + `/zreview` | 5 files + progress dir |
-| Large feature | `/zplan` → `/zfeature-orchestrate` | Full template |
+| Bug fix | Planning mode + `/review` | Zero files |
+| Small feature | `/plan` (light) + implement + `/review` | 3 files (00, 01, 02) |
+| Medium feature | `/plan` + `/track` + `/review` | 5 files + progress dir |
+| Large feature | `/plan` → `/feature-orchestrate` | Full template |
 
 ## Installation
 

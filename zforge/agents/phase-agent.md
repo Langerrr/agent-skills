@@ -2,11 +2,11 @@
 name: zforge:phase-agent
 description: >
   Isolated implementation agent for executing a single phase of a feature plan.
-  Reads only its assigned phase file, updates only that file. Used by /zfeature-orchestrate
+  Reads only its assigned phase file, updates only that file. Used by /feature-orchestrate
   for autonomous multi-phase execution.
 
   <example>
-  Context: /zfeature-orchestrate is spawning agents for ready phases
+  Context: /feature-orchestrate is spawning agents for ready phases
   assistant: "Spawning phase-agent for 05_01_backend_schema.md"
   <commentary>Each phase gets its own isolated agent that follows the checklist in its phase file.</commentary>
   </example>

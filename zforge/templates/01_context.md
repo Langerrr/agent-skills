@@ -49,4 +49,4 @@
 
 | Date | Change | Author |
 |------|--------|--------|
-| {DATE} | Initial context created | /zplan |
+| {DATE} | Initial context created | /plan |

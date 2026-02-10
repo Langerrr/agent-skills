@@ -2,13 +2,13 @@
 name: zforge:code-architect
 description: >
   Designs feature architectures by analyzing existing codebase patterns and providing implementation blueprints.
-  Used by /zplan to generate competing architecture proposals with different trade-offs.
+  Used by /compare to generate competing architecture proposals with different trade-offs.
 
   <example>
-  Context: /zplan is in the architecture comparison phase
-  user: "/zplan ai-assistant"
+  Context: /compare is in the architecture comparison phase
+  user: "/compare ai-assistant"
   assistant: "Launching code-architect agents to explore different implementation approaches"
-  <commentary>The /zplan command spawns 2-3 code-architect agents with different trade-off focuses.</commentary>
+  <commentary>The /compare command spawns 2-3 code-architect agents with different trade-off focuses.</commentary>
   </example>
 tools: Glob, Grep, Read, WebFetch, WebSearch
 model: sonnet

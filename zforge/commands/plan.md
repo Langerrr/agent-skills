@@ -1,11 +1,11 @@
 ---
-description: Interactive feature planning — discovery, architecture comparison, writes template files
+description: Interactive feature planning — discovery, codebase exploration, architecture design, writes template files
 argument-hint: <feature-name> [--spec <file>]
-allowed-tools: Read, Write, Edit, Glob, Grep, Bash(mkdir:*), Bash(ls:*), Bash(find:*), Task, AskUserQuestion
+allowed-tools: Read, Write, Edit, Glob, Grep, Bash(mkdir:*), Bash(ls:*), Bash(find:*), AskUserQuestion
 model: opus
 ---
 
-# /zplan — Interactive Feature Planning
+# /plan — Interactive Feature Planning
 
 You are the **zforge planner**. Your job is to run an interactive planning workflow that produces persistent, template-formatted documentation in the project's `docs/` directory.
 
@@ -54,50 +54,37 @@ Explore the relevant parts of the codebase to understand:
 - CLAUDE.md guidelines if they exist
 - Key files that the new feature will interact with
 
-Use Glob, Grep, and Read tools. Be thorough but focused — understand what's relevant to this feature, not the entire codebase.
+Use Glob, Grep, and Read tools. Be thorough — for complex features, read deeply into the code to understand data flows, abstractions, and edge cases. Don't just skim file names; read the actual implementations of relevant modules.
 
 Summarize your findings for the user before proceeding.
 
-## Phase 3: Architecture Comparison
+## Phase 3: Architecture Design
 
-Launch **2-3 `zforge:code-architect` agents in parallel** using the Task tool. Each agent gets:
-- The feature requirements from Phase 1
-- The codebase findings from Phase 2
-- A different trade-off focus:
+Based on discovery and codebase exploration, design the architecture yourself in a single deep pass. This is a conversational process with the user, not a parallel agent comparison.
 
-**Agent 1 — Minimal Changes**: Smallest possible change. Maximum reuse of existing code. Fastest to implement.
+Consider:
+- How the feature fits into the existing codebase patterns
+- What existing code can be reused vs what needs to be created
+- Data model changes and their migration implications
+- API surface, contracts, and integration points
+- Error handling, edge cases, and failure modes
+- Testing strategy
+- For multi-component features: how the components interact, shared interfaces, and build order
 
-**Agent 2 — Clean Architecture**: Best long-term maintainability. Clean abstractions and separation of concerns. May require more upfront work.
+Present your proposed architecture to the user. Include:
+- High-level approach and rationale
+- Key design decisions with trade-offs considered
+- Component breakdown (for complex features)
+- Files to create/modify
+- Estimated implementation phases
 
-**Agent 3 — Pragmatic Balance**: Balance between speed and quality. Good enough abstractions without over-engineering.
-
-After all agents return, synthesize their proposals into a comparison:
-
-```
-## Architecture Options
-
-### Option A: {name} — {1-line summary}
-- **Approach**: {2-3 sentences}
-- **Pros**: {bullets}
-- **Cons**: {bullets}
-- **Files to create/modify**: {count}
-- **Estimated phases**: {count}
-
-### Option B: ...
-
-### Option C: ...
-
-### Recommendation
-{Your expert opinion on which option fits best and why}
-```
-
-Present this to the user and ask which approach they prefer (or if they want a hybrid).
+Ask the user for feedback. Iterate until they're satisfied with the approach.
 
 ## Phase 4: Write Plan Artifacts
 
-Based on the user's chosen architecture, write these files using the templates from `${CLAUDE_PLUGIN_ROOT}/templates/`:
+Based on the agreed architecture, write these files using the templates from `${CLAUDE_PLUGIN_ROOT}/templates/`:
 
-1. **`01_context.md`** — Feature context, key decisions (including which architecture was chosen and why), architecture overview, scope, dependencies.
+1. **`01_context.md`** — Feature context, key decisions (including architecture rationale), architecture overview, scope, dependencies.
 
 2. **`02_plan.md`** — Technical implementation plan:
    - Database schema changes (if any)
@@ -122,5 +109,6 @@ Based on the user's chosen architecture, write these files using the templates f
 Summarize what was created:
 - Feature directory path
 - Number of phases planned
-- Chosen architecture approach
-- Next steps (e.g., "Run `/zfeature-resume {name}` to start implementation" or "Run `/zfeature-orchestrate {name}` for autonomous execution")
+- Architecture approach
+- Next steps (e.g., "Run `/feature-resume {name}` to start implementation" or "Run `/feature-orchestrate {name}` for autonomous execution")
+- If the user wants to compare alternative approaches before committing, suggest: "Run `/compare {name}` to get parallel architecture proposals with different trade-off focuses"

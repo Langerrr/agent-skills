@@ -5,7 +5,7 @@ allowed-tools: Read, Write, Edit, Glob, Grep, Bash, Task, AskUserQuestion
 model: opus
 ---
 
-# /zfeature-resume — Resume Feature Implementation
+# /feature-resume — Resume Feature Implementation
 
 Resume work on an existing feature plan. This runs within the current session using Task tool sub-agents.
 
@@ -65,7 +65,7 @@ For the next phase to work on:
 5. When the phase is complete:
    - Write the `## Review` section
    - Update `05_progress_overview.md` with completion status
-   - Ask the user: continue to next phase, run `/zreview`, or stop?
+   - Ask the user: continue to next phase, run `/review`, or stop?
 
 ### 5. Between Phases
 
@@ -80,4 +80,4 @@ When all phases are done:
 - Update `05_progress_overview.md` with final status
 - Create `06_post_deployment.md` if it doesn't exist
 - Extract any issues to `09_troubleshooting.md`
-- Suggest running `/zreview --feature {name}` for a final review
+- Suggest running `/review --feature {name}` for a final review

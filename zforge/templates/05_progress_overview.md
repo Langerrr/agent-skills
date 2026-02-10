@@ -49,4 +49,4 @@
 
 ## Notes
 
-- Plan created by /zplan on {DATE}
+- Plan created by /plan on {DATE}

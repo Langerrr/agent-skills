@@ -5,7 +5,7 @@ allowed-tools: Read, Write, Edit, Glob, Grep, Bash(${CLAUDE_PLUGIN_ROOT}/scripts
 model: opus
 ---
 
-# /zfeature-orchestrate — Autonomous Feature Execution
+# /feature-orchestrate — Autonomous Feature Execution
 
 Run autonomous multi-phase feature execution. Spawns isolated implementation agents for each phase, monitors progress via signals, and drives to completion.
 
@@ -16,7 +16,7 @@ Run autonomous multi-phase feature execution. Spawns isolated implementation age
 ## Pre-flight
 
 1. Convert feature name to snake_case.
-2. Read `docs/{feature_name}/05_progress_overview.md`. If not found, report error and suggest `/zplan`.
+2. Read `docs/{feature_name}/05_progress_overview.md`. If not found, report error and suggest `/plan`.
 3. Read `docs/{feature_name}/01_context.md` and `docs/{feature_name}/02_plan.md`.
 4. Read `docs/{feature_name}/05_progress/05_00_agent_prompts_index.md`.
 5. Create scratchpad directory: `mkdir -p /tmp/zforge-{feature_name}`
@@ -128,4 +128,4 @@ When all phases are complete:
    - Phases completed
    - Total files created/modified (from phase files)
    - Any deferred items
-   - Suggest: `/zreview --feature {name}` for final review
+   - Suggest: `/review --feature {name}` for final review

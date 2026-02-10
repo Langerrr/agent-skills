@@ -26,12 +26,13 @@ claude --plugin-dir /home/lan/workspace/agent-skills/zforge
 
 | Command | Description |
 |---------|-------------|
-| `/zplan <name> [--spec file]` | Interactive planning with multi-option architecture comparison |
-| `/zplan-status` | Feature plan status for current workspace |
-| `/zreview [scope]` | Multi-reviewer code review with two-stage verification (confidence >= 80) |
-| `/ztrack <name>` | Show/update feature progress |
-| `/zfeature-resume <name>` | Resume implementation on an existing feature |
-| `/zfeature-orchestrate <name>` | Autonomous multi-phase execution with signal monitoring |
+| `/plan <name> [--spec file]` | Interactive planning with deep single-thread architecture design |
+| `/compare <name>` | Parallel architecture comparison with different trade-off focuses |
+| `/plan-status` | Feature plan status for current workspace |
+| `/review [scope]` | Multi-reviewer code review with two-stage verification (confidence >= 80) |
+| `/track <name>` | Show/update feature progress |
+| `/feature-resume <name>` | Resume implementation on an existing feature |
+| `/feature-orchestrate <name>` | Autonomous multi-phase execution with signal monitoring |
 
 ### Agents
 

@@ -3,13 +3,13 @@ name: zforge:code-reviewer
 description: >
   Reviews code for bugs, logic errors, security vulnerabilities, code quality issues,
   and adherence to project conventions. Uses confidence-based filtering to report only
-  high-priority issues (>=80 confidence). Used by /zreview and during feature completion.
+  high-priority issues (>=80 confidence). Used by /review and during feature completion.
 
   <example>
   Context: User wants a code review after implementing a feature
-  user: "/zreview"
+  user: "/review"
   assistant: "Launching 4 code-reviewer agents in parallel to review your changes"
-  <commentary>The /zreview command spawns 4 reviewers with different focuses.</commentary>
+  <commentary>The /review command spawns 4 reviewers with different focuses.</commentary>
   </example>
 tools: Glob, Grep, Read, Bash
 model: sonnet

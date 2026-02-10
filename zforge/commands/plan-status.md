@@ -4,7 +4,7 @@ allowed-tools: Bash(find:*), Read, Glob, Grep
 model: haiku
 ---
 
-# /zplan-status — Workspace Feature Status
+# /plan-status — Workspace Feature Status
 
 Scan for all feature plans under the **current working directory** and display their status.
 

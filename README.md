@@ -21,7 +21,7 @@ Template-aware development workflow plugin. Provides interactive planning, multi
 claude --plugin-dir /path/to/agent-skills/zforge
 ```
 
-Commands: `/zplan`, `/zplan-status`, `/zreview`, `/ztrack`, `/zfeature-resume`, `/zfeature-orchestrate`
+Commands: `/plan`, `/plan-status`, `/review`, `/track`, `/feature-resume`, `/feature-orchestrate`
 
 See [zforge/README.md](zforge/README.md) for full documentation.
 
