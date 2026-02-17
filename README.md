@@ -9,21 +9,12 @@ agent-skills/
 ├── commands/       # Account-level commands → ~/.claude/commands/
 ├── scripts/        # Account-level scripts → ~/.claude/scripts/
 ├── skills/         # Account-level skills → ~/.claude/skills/
-├── settings.json   # Account-level settings template
-└── zforge/         # Claude Code plugin (loaded via --plugin-dir)
+└── settings.json   # Account-level settings template
 ```
 
-## zforge Plugin
+## zforge Plugin (moved)
 
-Template-aware development workflow plugin. Provides interactive planning, multi-reviewer code review, progress tracking, and autonomous multi-phase feature orchestration.
-
-```bash
-claude --plugin-dir /path/to/agent-skills/zforge
-```
-
-Commands: `/plan`, `/plan-status`, `/review`, `/track`, `/feature-resume`, `/feature-orchestrate`
-
-See [zforge/README.md](zforge/README.md) for full documentation.
+zforge is now a standalone repo: https://github.com/Langerrr/zforge
 
 ## Deployment
 
@@ -34,5 +25,3 @@ cp -r commands/* ~/.claude/commands/
 cp -r scripts/* ~/.claude/scripts/
 cp -r skills/* ~/.claude/skills/
 ```
-
-The zforge plugin is loaded at launch with `--plugin-dir` — no copying needed.

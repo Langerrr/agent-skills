@@ -179,13 +179,6 @@ claude plugin marketplace remove my-marketplace # remove a marketplace
 | Daily use | `plugin install --scope user` | Requires `plugin update` + restart |
 | Team sharing | `plugin install --scope project` | Per-project settings.json |
 
-## zforge Installation
+## zforge
 
-```bash
-# Development (this repo):
-claude --plugin-dir /home/lan/workspace/agent-skills/zforge
-
-# Permanent (after marketplace.json is created):
-claude plugin marketplace add /home/lan/workspace/agent-skills
-claude plugin install zforge@agent-skills --scope user
-```
+zforge is now a standalone repo: https://github.com/Langerrr/zforge
