@@ -25,9 +25,18 @@ Match the user's intent to a phase, then follow the composition for that phase.
 ### 1. Design — "build X", "plan X", "let's create X"
 
 1. `superpowers:brainstorming` — explore intent, refine requirements, propose approaches
-2. `zforge:/plan` — structured planning with scope assessment, async state design, persistent docs
+2. `zforge:/plan` — hand brainstorming output off; /plan writes the persistent multi-file docs via zforge templates
 
-Brainstorming produces the design spec. /plan turns it into phased architecture with checklists. Do not skip brainstorming and jump straight to /plan — unexamined assumptions compound across phases.
+**Hard plan-file rule (context-resilient):**
+Any artifact that captures requirements, architecture, or implementation plan MUST use zforge's multi-file template structure, not a single long file — no matter the preceding context length. This rule is not overridden by how much exploration has already happened.
+
+Concretely:
+- Brainstorming is a **dialogue**, not a file-writing step. Do not write a standalone long spec document.
+- For any plan or spec artifact, invoke `zforge:/plan` so it owns the multi-file layout under the project's feature docs directory (commonly `docs/{feature}/`, but some projects use alternatives like `internal-docs/{feature}/` — let `/plan` resolve the path per project convention).
+- If brainstorming produced written content worth keeping, pass it to `/plan` via `--spec`.
+- Before writing any planning file yourself, load `zforge:template-conventions` to confirm file ownership and target layout.
+
+Do not skip brainstorming and jump straight to /plan — unexamined assumptions compound across phases.
 
 ### 2. Execution — "execute the plan", "start building", `/feature-orchestrate`
 
