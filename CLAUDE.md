@@ -16,7 +16,7 @@ zforge is now a standalone repo: https://github.com/Langerrr/zforge
 
 ## Components
 
-- **Skills** (`skills/`): `notify` (Windows notification), `skill-manager`
+- **Skills** (`skills/`): `notify` (Windows notification), `skill-manager`, `memory-cleanup` (audit and consolidate `~/.claude/**/memory/`)
 - **Commands** (`commands/`): Slash commands, inherit session tools
 - **Scripts** (`scripts/`): `safe-run.sh` (mutex wrapper), `safe-npm.sh` (legacy wrapper), `notify.sh`, `skill-inventory.sh`
 
