@@ -47,7 +47,7 @@ Every finding has these parts, whether it goes to the owner or to the planner:
 
 For the owner, a finding is a few lines. The detail goes to the planner.
 
-Close each report with the running count: `Findings to date: N under-protection, M over-constraint.`
+Close each report with the running count: `Findings to date: N under-protection, M over-constraint.` A zero on one side is a prompt to check that its pass was done. When it was, report the zero; no finding is added to balance the count.
 
 ## Planner: answering a finding
 
@@ -74,9 +74,9 @@ Progress, test counts and technical reasoning stay in the project's record or th
 
 A project hook can copy what the owner types to the planner into the reviewer's mailbox, titled `Owner message to the planner`. The copy is primary evidence of the owner's aims. The planner has the original and may not have read it yet, so the reviewer sends nothing for it: its questions, corrections and requests are the planner's to answer. What a copy asks for enters a finding once the planner's reply or a changed artifact shows how the planner handled it. A request in a copy that is addressed to the reviewer is the reviewer's to act on.
 
-## When the owner is live at the hardware
+## When the owner is live
 
-A short-lived operator session works the hardware with the owner and tells them three things: what is about to happen, the result, a blocker. Planner and reviewer send the owner what changes their next few minutes. Everything else waits until the session at the hardware ends.
+The owner is live while they are at hardware, in production or in an experiment under way. A short-lived operator session works with them and tells them three things: what is about to happen, the result, a blocker. Planner and reviewer send the owner what changes their next few minutes. Everything else waits until the live session ends.
 
 ## Bind the two Orca mailboxes
 
