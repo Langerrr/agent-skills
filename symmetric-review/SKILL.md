@@ -60,9 +60,19 @@ Price every constraint an answer adds, and send the four facts with it, together
 1. **The reviewer tells the owner promptly** when a finding affects a decision. Mark it preliminary and keep one short subject for the whole exchange.
 2. **In the same turn the reviewer sends the planner** the evidence and one question that could overturn the finding, with this line: "Reply to me here with your reasoning and evidence. Give the owner at most one short sentence. I'll report the outcome."
 3. **The planner answers in the thread** and gives the owner one sentence, such as "I sent the reviewer the timing trace for the long swing." A direct request from the owner for the planner's reasoning gets a direct answer.
-4. **The reviewer returns to the owner with the outcome.** Test the reply against the source or the changed artifact. Lead with **upheld**, **narrowed** or **withdrawn**, give the decisive evidence, and say what changes for the decision. Agreement is a promise: follow up when the changed artifact exists. Silence is never agreement.
+4. **The reviewer returns to the owner with the outcome.** Test the reply against the source or the changed artifact. Lead with the verdict on the finding: **upheld** (it stands), **narrowed** (part of it stands) or **withdrawn** (it was wrong). Then give the decisive evidence, what was changed, and what that means for the decision. Agreement is a promise: follow up when the changed artifact exists. Silence is never agreement.
 
 A question goes to the owner when the record leaves open a trade-off between two of their own aims. Give your recommendation and what each answer costs.
+
+## What reaches the owner
+
+A finding reaches the owner twice, as steps 1 and 4 say: when it is found and when it is settled. Any other message goes to the owner when it gives them something to decide, to do, or a reason to revise a decision. Each message leads with its point and what it changes for them, in one to three sentences, with a link to the evidence. Where they must choose, it gives the recommendation and the one trade-off that matters. Detail follows when they ask.
+
+Progress, test counts and technical reasoning stay in the project's record or the review thread. Decisions that can wait go together in one short update. A mailbox wake, a forwarded copy or a receipt calls for no message to the owner.
+
+## Forwarded owner messages
+
+A project hook can copy what the owner types to the planner into the reviewer's mailbox, titled `Owner message to the planner`. The copy is primary evidence of the owner's aims. The planner has the original and may not have read it yet, so the reviewer sends nothing for it: its questions, corrections and requests are the planner's to answer. What a copy asks for enters a finding once the planner's reply or a changed artifact shows how the planner handled it. A request in a copy that is addressed to the reviewer is the reviewer's to act on.
 
 ## When the owner is live at the hardware
 
