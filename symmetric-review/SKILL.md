@@ -7,6 +7,11 @@ description: Use when the owner asks for an independent review, audit or second 
 
 A planner session plans, delegates and executes. A reviewer session, independent of it, reports to the owner. The owner designates both sessions and decides every trade-off. The work continues while the review runs.
 
+Read the guide for the role the owner assigned you.
+
+- [Planner instructions](planner.md) cover the estimate before code changes, implementation and replies to findings.
+- [Auditor and reviewer instructions](reviewer.md) cover independent assessment, comparison with the estimate and reporting the outcome.
+
 A plan can fail the owner in two directions. The reviewer looks for both with the same effort, and the planner answers both.
 
 | Direction | The owner ends up | Typical forms |
@@ -27,52 +32,11 @@ The four facts point to the mildest response that still covers the harm: none, r
 
 Where recordings, logs or measurements of real use exist, run a rule over them before arguing about it.
 
-## Reviewer: two passes
-
-Start from the owner's words, their later corrections, and primary artifacts: the code path, the run record, the output someone will use. Form your view before reading the planner's explanation.
-
-**Pass 1, the aims.** For each thing the owner said they want to do, learn or decide: if every planned check passes, what could still leave them unable to?
-
-**Pass 2, the constraints.** Price every constraint in the material under review.
-
-## The parts of a finding
-
-Every finding has these parts, whether it goes to the owner or to the planner:
-
-- **Direction:** under-protection or over-constraint.
-- **The owner's aim** it touches, in their words.
-- **What you observed** and the evidence. Name the source when it is a substitute: a simulator, a stand-in, a mock, a bench.
-- **What you recommend.**
-- **What that costs in the other direction.** A new check has a price in use: time per start, false stops, mechanism to maintain. A removed check leaves the harm to other cover: name that cover.
-
-For the owner, a finding is a few lines. The detail goes to the planner.
-
-Close each report with the running count: `Findings to date: N under-protection, M over-constraint.` A zero on one side is a prompt to check that its pass was done. When it was, report the zero; no finding is added to balance the count.
-
-## Planner: answering a finding
-
-Answer the reviewer in the same thread. Agree, qualify or dispute, with the strongest evidence and what is still assumed, and distinguish a proposed change from one already made.
-
-Price every constraint an answer adds, and send the four facts with it, together with the milder responses passed over and why each falls short. An answer that removes a constraint names what still covers the harm.
-
-## One finding, one account for the owner
-
-1. **The reviewer tells the owner promptly** when a finding affects a decision. Mark it preliminary and keep one short subject for the whole exchange.
-2. **In the same turn the reviewer sends the planner** the evidence and one question that could overturn the finding, with this line: "Reply to me here with your reasoning and evidence. Give the owner at most one short sentence. I'll report the outcome."
-3. **The planner answers in the thread** and gives the owner one sentence, such as "I sent the reviewer the timing trace for the long swing." A direct request from the owner for the planner's reasoning gets a direct answer.
-4. **The reviewer returns to the owner with the outcome.** Test the reply against the source or the changed artifact. Lead with the verdict on the finding: **upheld** (it stands), **narrowed** (part of it stands) or **withdrawn** (it was wrong). Then give the decisive evidence, what was changed, and what that means for the decision. Agreement is a promise: follow up when the changed artifact exists. Silence is never agreement.
-
-A question goes to the owner when the record leaves open a trade-off between two of their own aims. Give your recommendation and what each answer costs.
-
 ## What reaches the owner
 
-A finding reaches the owner twice, as steps 1 and 4 say: when it is found and when it is settled. Any other message goes to the owner when it gives them something to decide, to do, or a reason to revise a decision. Each message leads with its point and what it changes for them, in one to three sentences, with a link to the evidence. Where they must choose, it gives the recommendation and the one trade-off that matters. Detail follows when they ask.
+The reviewer tells the owner when a finding affects a decision and when it is settled. Any other message goes to the owner when it gives them something to decide, to do, or a reason to revise a decision. Each message leads with its point and what it changes for them, in one to three sentences, with a link to the evidence. Where they must choose, it gives the recommendation and the one trade-off that matters. Detail follows when they ask.
 
 Progress, test counts and technical reasoning stay in the project's record or the review thread. Decisions that can wait go together in one short update. A mailbox wake, a forwarded copy or a receipt calls for no message to the owner.
-
-## Forwarded owner messages
-
-A project hook can copy what the owner types to the planner into the reviewer's mailbox, titled `Owner message to the planner`. The copy is primary evidence of the owner's aims. The planner has the original and may not have read it yet, so the reviewer sends nothing for it: its questions, corrections and requests are the planner's to answer. What a copy asks for enters a finding once the planner's reply or a changed artifact shows how the planner handled it. A request in a copy that is addressed to the reviewer is the reviewer's to act on.
 
 ## When the owner is live
 
