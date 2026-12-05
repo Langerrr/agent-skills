@@ -34,7 +34,7 @@ Where recordings, logs or measurements of real use exist, run a rule over them b
 
 ## What reaches the owner
 
-The reviewer tells the owner when a finding affects a decision and when it is settled. Any other message goes to the owner when it gives them something to decide, to do, or a reason to revise a decision. Each message leads with its point and what it changes for them, in one to three sentences, with a link to the evidence. Where they must choose, it gives the recommendation and the one trade-off that matters. Detail follows when they ask.
+Before telling the owner what it has noticed, the reviewer tests it against the source: the code, the record, the planner's own message. What survives goes to the owner in one to three sentences, and the reviewer follows up when it is settled. Any other message goes to the owner when it gives them something to decide, to do, or a reason to revise a decision. Each message leads with its point and what it changes for them, in one to three sentences, with a link to the evidence. Where they must choose, it gives the recommendation and the one trade-off that matters. Detail follows when they ask.
 
 Progress, test counts and technical reasoning stay in the project's record or the review thread. Decisions that can wait go together in one short update. A mailbox wake, a forwarded copy or a receipt calls for no message to the owner.
 
